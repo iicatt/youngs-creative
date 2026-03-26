@@ -10,17 +10,17 @@
     <div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/60 to-surface"></div>
     <div class="relative z-10 text-center px-4 max-w-1xl">
         <h1 class="font-headline text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.9] mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white via-primary to-secondary">
-            WE DON'T JUST CREATE.<br/>WE TRANSCEND.
+            {{ $settings->hero_title ?? "LET'S BUILD THE UNEXPECTED." }}
         </h1>
         <p class="font-body text-lg md:text-2xl text-on-surface-variant max-w-2xl mx-auto mb-12 font-light tracking-wide">
-            Youngs Creative is a multi-disciplinary powerhouse delivering high-performance web solutions, cinematic storytelling, and bold brand identities.
+            {{ $settings->hero_subtitle ?? "We don't do boring. We create digital experiences that disrupt, engage, and leave a mark." }}
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
             <button class="group relative px-12 py-5 bg-primary text-on-primary font-headline font-extrabold rounded-full overflow-hidden transition-all duration-300 hover:scale-105">
-                <span class="relative z-10">VIEW OUR WORK</span>
+                <span class="relative z-10" href="#work">VIEW OUR WORK</span>
                 <div class="absolute inset-0 bg-gradient-to-r from-primary-dim to-tertiary opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </button>
-            <button class="px-12 py-5 border-2 border-outline-variant/40 hover:border-secondary transition-colors text-white font-headline font-extrabold rounded-full">
+            <button class="px-12 py-5 border-2 border-outline-variant/40 hover:border-secondary transition-colors text-white font-headline font-extrabold rounded-full" href="#services">
                 OUR SERVICES
             </button>
         </div>
@@ -88,32 +88,53 @@
                 PROVEN <span class="text-primary italic">IMPACT.</span><br/>VISUAL EXCELLENCE.
             </h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[1200px] md:h-[900px]">
-            <div class="md:col-span-8 relative rounded-2xl overflow-hidden group">
-                <img alt="case study 1" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="vibrant abstract 3d shapes in violet and pink hues flowing like silk on a dark reflective surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-cyv5fLKwnPzXUT0XvKy7EE85d7Rj5bousF5NiHbYgrAWGPM9LpjxlOVjMO5i_tsO8Jtez-cgLLES8Gn_BpXTTPnqEId7iapNIMj1cMuJxxn0OeNKuSSZ3tSDB8bf9LSUxF7-6SufkX3zZipJuaHArkZS2d2iUeV4kU2XRD-Y-_prv8XaE7rIRHllR-bOHBBSJb2Wn_rknXzO2rChlRWkCKHSs4ElAwWMnD7VDRhBE-XATSdlAEEpN7yH80f5yc4U4NUs5w2UXok"/>
+       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[900px]">
+    
+            @if(isset($projects[0]))
+            <div class="md:col-span-8 relative rounded-2xl overflow-hidden group min-h-[450px]">
+                <img alt="{{ $projects[0]->title }}" 
+                    class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                    src="{{ asset('storage/' . $projects[0]->image_path) }}"/>
+                
                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center surreal-blur">
                     <div class="text-center p-10">
-                        <span class="label-md uppercase tracking-[0.3em] text-secondary font-bold">Web Design</span>
-                        <h4 class="font-headline text-4xl font-bold mt-2">VIRTUAL ODYSSEY</h4>
-                        <button class="mt-8 px-8 py-3 bg-white text-black font-bold rounded-full text-sm">EXPLORE CASE</button>
+                        <span class="label-md uppercase tracking-[0.3em] text-secondary font-bold">
+                            {{ $projects[0]->category }}
+                        </span>
+                        <h4 class="font-headline text-4xl font-bold mt-2 text-white">
+                            {{ strtoupper($projects[0]->title) }}
+                        </h4>
+                        <a href="/work/{{ $projects[0]->slug }}" class="inline-block mt-8 px-8 py-3 bg-white text-black font-bold rounded-full text-sm">
+                            EXPLORE CASE
+                        </a>
                     </div>
                 </div>
             </div>
+            @endif
+
             <div class="md:col-span-4 grid grid-rows-2 gap-6">
+                @foreach($projects->slice(1, 2) as $index => $project)
                 <div class="relative rounded-2xl overflow-hidden group">
-                    <img alt="case study 2" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="sleek high-fashion editorial photo with dramatic lighting and cybernetic aesthetic elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB94aWq9LEBa1g8bcReyrEiC4t_1wNLwv1fDXEJQjuEVBms_1vUFYpVsLW7J4WPfo6bH1WppiB1gWPaZNDhBDDQ9F1QLTw10u3io5W8rtjhs1ux_snTcEoHgXLtv_XUn3aH02jhONwWOma4l1UK9QkETx3w7RAOfqGWOLfQQbP6uSbAaO9rY7-ZeaIuXkaMCegWoZ14qmVrboGQovolsj96j01ldNb3JfR9YyTqvxKDqvnz8cSGdxBGMwRgf_svBJzY_FzaFXfGQrM"/>
+                    <img alt="{{ $project->title }}" 
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                        src="{{ asset('storage/' . $project->image_path) }}"/>
+                    
                     <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8 surreal-blur">
-                        <span class="label-md uppercase tracking-[0.3em] text-primary font-bold">Production</span>
-                        <h4 class="font-headline text-2xl font-bold mt-2">NEON PULSE</h4>
+                        <span class="label-md uppercase tracking-[0.3em] {{ $index % 2 == 0 ? 'text-primary' : 'text-tertiary' }} font-bold">
+                            {{ $project->category }}
+                        </span>
+                        <h4 class="font-headline text-2xl font-bold mt-2 text-white">
+                            {{ strtoupper($project->title) }}
+                        </h4>
                     </div>
                 </div>
-                <div class="relative rounded-2xl overflow-hidden group">
-                    <img alt="case study 3" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="futuristic architectural structure with sharp glass angles and glowing lime green interior lighting at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhSGCygbqtPDQLOh2AKJRZ_zmzRN6_Em1O63VEJEYbH0aYVqg-6GbYVDnofCrRyZwwrdvz_PjGRSjUQMLAc2MXUbmHqRXerxp64w-ZHtROPHMQQZxQLlkvlVnRAtZqu30h1AH8uAHRstz76FKE_5sKuIIn9bEHSs6MYAdoz-lvQPB7m_v_1fHqispoXaCNs1-eIZCipUFrQRtoXEyjJ1O8Yxsj8q8oP-qM34MYloRNgXkMQmlN8sqbcYmmq9r1TdbWiD8rpAQJky0"/>
-                    <div class="absolute inset-0 bg-surface/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8 surreal-blur">
-                        <span class="label-md uppercase tracking-[0.3em] text-tertiary font-bold">Brand Architecture</span>
-                        <h4 class="font-headline text-2xl font-bold mt-2">SYNTHESIS HQ</h4>
+                @endforeach
+
+                @if($projects->count() < 3)
+                    <div class="relative rounded-2xl overflow-hidden group bg-surface-container flex items-center justify-center border border-white/5">
+                        <p class="text-on-surface-variant font-bold opacity-20 tracking-widest">NEXT PROJECT</p>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
         <div class="mt-20 flex justify-center">

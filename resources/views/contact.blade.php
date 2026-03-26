@@ -25,7 +25,14 @@
                 <div class="h-full bg-gradient-to-r from-primary to-secondary w-1/4"></div>
             </div>
             
-            <form action="#" method="POST" class="p-8 md:p-12 space-y-12">
+            @if(session('success'))
+                <div class="mb-8 p-6 rounded-xl bg-primary/20 border border-primary text-primary font-headline font-bold text-center flex items-center justify-center gap-3">
+                    <span class="material-symbols-outlined text-2xl">check_circle</span>
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form action="/contact" method="POST" class="p-8 md:p-12 space-y-12">
                 @csrf
                 
                 <div class="space-y-6">
@@ -87,7 +94,7 @@
                             <h2 class="text-2xl font-headline font-bold">Budget Range</h2>
                         </div>
                         <select name="budget" class="w-full bg-surface-container-low border-b border-outline-variant/40 focus:border-primary focus:ring-0 py-4 px-0 text-white appearance-none cursor-pointer">
-                            <option disabled="" selected="">Select an investment range</option>
+                            <option disabled selected>Select an investment range</option>
                             <option value="5k-10k">Rp 5.000.000 — Rp 10.000.000</option>
                             <option value="10k-25k">Rp 10.000.000 — Rp 25.000.000</option>
                             <option value="25k-50k">Rp 25.000.000 — Rp 50.000.000</option>
@@ -153,16 +160,14 @@
             <div class="bg-surface-container-high p-8 rounded-xl space-y-8">
                 <div class="space-y-4">
                     <h4 class="font-headline font-bold text-primary uppercase tracking-widest text-sm">Direct Contact</h4>
-                    <a class="text-2xl font-headline font-bold text-white hover:text-secondary transition-colors block break-all" href="mailto:hello@youngscreative.com">
-                        hello@youngscreative.com
+                    <a class="text-2xl font-headline font-bold text-white hover:text-secondary transition-colors block break-all" href="mailto:{{ $settings->contact_email ?? 'hello@youngscreative.com' }}">
+                        {{ $settings->contact_email ?? 'hello@youngscreative.com' }}
                     </a>
                 </div>
                 <div class="space-y-4">
                     <h4 class="font-headline font-bold text-primary uppercase tracking-widest text-sm">Our Studio</h4>
                     <p class="text-on-surface-variant leading-relaxed">
-                        Creative District<br/>
-                        Tasikmalaya, West Java<br/>
-                        Indonesia
+                        {!! nl2br(e($settings->studio_address ?? "Creative District\nTasikmalaya, West Java\nIndonesia")) !!}
                     </p>
                 </div>
                 <div class="space-y-4">

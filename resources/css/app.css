@@ -82,6 +82,14 @@
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
 }
+@layer utilities {
+  .text-secondary {
+    color: #BA9EFF; /* Sesuaikan dengan warna brand kamu */
+  }
+  .text-primary {
+    color: #D4FF59; /* Sesuaikan dengan warna brand kamu */
+  }
+}
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
