@@ -176,8 +176,8 @@
                         <a class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" href="#">
                             <span class="material-symbols-outlined">link</span>
                         </a>
-                        <a class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" href="#">
-                            <span class="material-symbols-outlined">camera</span>
+                        <a class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" href="https://wa.me/08996367802">
+                            <span class="material-symbols-outlined">call</span>
                         </a>
                         <a class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" href="#">
                             <span class="material-symbols-outlined">alternate_email</span>

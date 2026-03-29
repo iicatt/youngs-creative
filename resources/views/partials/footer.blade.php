@@ -33,6 +33,7 @@
                     <a href="{{ $settings->instagram_url ?? '#' }}" class="text-white hover:text-primary transition-colors text-xs uppercase tracking-[0.2em]">Instagram</a>
                     <a href="{{ $settings->linkedin_url ?? '#' }}" class="text-white hover:text-primary transition-colors text-xs uppercase tracking-[0.2em]">LinkedIn</a>
                     <a href="{{ $settings->behance_url ?? '#' }}" class="text-white hover:text-primary transition-colors text-xs uppercase tracking-[0.2em]">Behance</a>
+                    <a href="https://wa.me/08996367802" class="text-white hover:text-primary transition-colors text-xs uppercase tracking-[0.2em]">WhatsApp</a>
                 </div>
             </div>
 

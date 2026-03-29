@@ -91,6 +91,35 @@
   }
 }
 
+/* --- Penambahan CSS untuk Navbar Mobile --- */
+
+@theme {
+    /* Animasi halus untuk transisi menu */
+    --transition-navbar: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+} /* <--- PENTING: Tanda kurung penutup ditambahkan di sini */
+
+@utility nav-mobile-overlay {
+    /* Menggunakan surreal-blur yang sudah kamu buat sebelumnya */
+    @apply fixed inset-0 h-screen w-full z-40 flex flex-col items-center justify-center;
+    background: rgba(14, 14, 14, 0.95); /* Warna Surface Dim dengan transparansi */
+}
+
+/* Animasi khusus untuk Hamburger Icon agar tidak kaku */
+.material-symbols-outlined {
+    transition: var(--transition-navbar);
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
+
+/* Efek Gradient Text untuk Menu Mobile (Opsional agar lebih keren) */
+@utility mobile-link-active {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary;
+}
+
+/* Pastikan logo dan tombol close selalu di depan overlay */
+.z-50 {
+    z-index: 50;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #0e0e0e; }

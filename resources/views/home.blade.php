@@ -15,10 +15,10 @@
         <p class="font-body text-lg md:text-2xl text-on-surface-variant max-w-2xl mx-auto mb-12 font-light tracking-wide">
             {{ $settings->hero_subtitle ?? "We don't do boring. We create digital experiences that disrupt, engage, and leave a mark." }}
         </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <button class="group relative px-12 py-5 bg-primary text-on-primary font-headline font-extrabold rounded-full overflow-hidden transition-all duration-300 hover:scale-105">
-                <span class="relative z-10" href="#work">VIEW OUR WORK</span>
-                <div class="absolute inset-0 bg-gradient-to-r from-primary-dim to-tertiary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6" href="/work">
+            <button class="group relative px-12 py-5 bg-primary text-on-primary font-headline font-extrabold rounded-full overflow-hidden transition-all duration-300 hover:scale-105" href="/work" >
+                <span class="relative z-10" >VIEW OUR WORK</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-dim to-tertiary opacity-0 group-hover:opacity-100 transition-opacity" ></div>
             </button>
             <button class="px-12 py-5 border-2 border-outline-variant/40 hover:border-secondary transition-colors text-white font-headline font-extrabold rounded-full" href="#services">
                 OUR SERVICES
@@ -159,14 +159,7 @@
                 <p class="font-body text-xl text-on-surface-variant mb-10 leading-relaxed max-w-lg">
                     We operate at the intersection of logic and dreamscape. Youngs Creative was founded on the radical idea that agencies should be as fluid as the media they master.
                 </p>
-                <div class="flex items-center gap-8">
-                    <div class="flex -space-x-4">
-                        <img alt="team member 1" class="w-16 h-16 rounded-full border-4 border-surface" data-alt="portrait of a professional creative man with glasses and artistic style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5EsqRdtcdgQsxEutkuSTRctPEkWFplJM0Gh0cAj10sWI1dnSojH2_fHAe_sJXpJvegZKMzlr_KN0kcAQX34Emb8oUynQ1J1V4uhM-4b1PaLOfnJqsJ5aVr0cx1OcXvbXM9U6F6wYV9pkGJQUi3jxvrCp22LOAHVXe3EanUBhohd70co_i5aQh4iq7CVwlwhSGyBPVUslaEn6G-AHdsL1nPIdSPRw1TYly_uc6XbNW97MH6XqOL8jlwaMlhx1u2BIweRell8Xx4BM"/>
-                        <img alt="team member 2" class="w-16 h-16 rounded-full border-4 border-surface" data-alt="portrait of a confident woman creative professional with a modern aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9fx1YF9pJDqef2bdErp4PC-T0KH78hWo9o3KgeisWoF_XjpEyHhncgBJUAQ0wImIw5eTGAvgKXX1G9HaDgGlCFKvKbblCDupjradd2YB2NwuTChG2yTuMOP1ChwAsEyioCXDwl0fpq9IjtjOvEqX-QGsXQV2nx2KuE3O9IcOR7Q8TMJC8nKIB5eJnQKiprlSoZer476xtc0-OCEowYjIVjglrglACwBfToLCILj3rb1mmBdoDzGghqRNedtRvdEA9E3KxIGCnGrQ"/>
-                        <div class="w-16 h-16 rounded-full border-4 border-surface bg-primary-container flex items-center justify-center font-bold text-on-primary-container">+12</div>
-                    </div>
-                    <span class="font-label text-sm uppercase tracking-widest text-on-surface-variant">24+ Global Awards</span>
-                </div>
+                
             </div>
             <div class="bg-surface-variant/20 backdrop-blur-2xl p-12 rounded-3xl border border-outline-variant/20 shadow-2xl relative overflow-hidden group">
                 <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-[100px] group-hover:bg-secondary/20 transition-colors duration-1000"></div>
@@ -175,7 +168,7 @@
                     "The noise of the digital world is deafening. We don't scream louder; we speak more clearly through superior aesthetics and uncompromising tech."
                 </p>
                 <div class="h-1 w-20 bg-gradient-to-r from-primary to-secondary mb-12"></div>
-                <p class="font-label text-white uppercase font-black tracking-widest">JORDAN YOUNG — FOUNDER</p>
+                <p class="font-label text-white uppercase font-black tracking-widest">MOHAMAD IRSCAT FAISAL — FOUNDER</p>
             </div>
         </div>
     </div>
